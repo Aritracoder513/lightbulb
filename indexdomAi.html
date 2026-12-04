@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light Bulb Controller</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --primary: #3b82f6;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .controller-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .image-container {
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bulb-image {
+            max-width: 120px;
+            height: auto;
+            display: block;
+            user-select: none;
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-on {
+            background-color: #eab308;
+            color: #000;
+        }
+
+        .btn-off {
+            background-color: #475569;
+            color: #fff;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="controller-card">
+        <div class="image-container">
+            <img 
+                id="bulb-image" 
+                src="pic_bulboff.gif" 
+                alt="Light bulb turned off" 
+                class="bulb-image"
+            >
+        </div>
+
+        <div class="controls">
+            <button id="btn-turn-on" class="btn btn-on" type="button">Turn On</button>
+            <button id="btn-turn-off" class="btn btn-off" type="button">Turn Off</button>
+        </div>
+    </main>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const BULB_STATES = {
+                ON: {
+                    src: 'pic_bulbon.gif',
+                    alt: 'Light bulb turned on'
+                },
+                OFF: {
+                    src: 'pic_bulboff.gif',
+                    alt: 'Light bulb turned off'
+                }
+            };
+
+            const bulbImg = document.getElementById('bulb-image');
+            const turnOnBtn = document.getElementById('btn-turn-on');
+            const turnOffBtn = document.getElementById('btn-turn-off');
+
+            function setBulbState(state) {
+                if (!bulbImg || !BULB_STATES[state]) return;
+                bulbImg.src = BULB_STATES[state].src;
+                bulbImg.alt = BULB_STATES[state].alt;
+            }
+
+            turnOnBtn.addEventListener('click', () => setBulbState('ON'));
+            turnOffBtn.addEventListener('click', () => setBulbState('OFF'));
+        })();
+    </script>
+</body>
+</html>
